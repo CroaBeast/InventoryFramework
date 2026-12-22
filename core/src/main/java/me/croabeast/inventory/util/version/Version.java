@@ -169,11 +169,18 @@ public enum Version {
     V1_21_11,
 
     /**
-     * Version 26.1 or higher. Checked against 26.1.2, 26.2 and 26.3, which share the same NMS for these menus.
+     * Version 26.1 - 26.3
      *
      * @since 0.1.0
      */
-    V26_1;
+    V26_1,
+
+    /**
+     * Version 26.4 or higher
+     *
+     * @since 0.1.1
+     */
+    V26_4;
 
     /**
      * A collection of versions on which modern smithing tables are available.
@@ -182,7 +189,7 @@ public enum Version {
             V1_19_4,
             V1_20_0, V1_20_1, V1_20_2, V1_20_3_4, V1_20_5, V1_20_6,
             V1_21_0, V1_21_1, V1_21_2_3, V1_21_4, V1_21_5, V1_21_6_8, V1_21_9_10, V1_21_11,
-            V26_1
+            V26_1, V26_4
     );
 
     /**
@@ -235,8 +242,10 @@ public enum Version {
     public static Version getVersion() {
         String version = Bukkit.getBukkitVersion().split("-")[0];
 
-        if (version.indexOf('.') == 2)
-            return V26_1; //this is a 26.1+ release, so it's V26.1
+        if (version.indexOf('.') == 2) { //year-based release, 26.1+
+            String[] parts = version.split("\\.");
+            return parts[0].equals("26") && Integer.parseInt(parts[1]) <= 3 ? V26_1 : V26_4;
+        }
 
         switch (version) {
             case "1.14":

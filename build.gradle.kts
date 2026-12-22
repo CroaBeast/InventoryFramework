@@ -82,6 +82,7 @@ val nmsVersions = mapOf(
     "1_21_9-10" to "1.21.10-R0.1-SNAPSHOT",
     "1_21_11" to "1.21.11-R0.2-SNAPSHOT",
     "26_1" to "26.1.2-R0.1-SNAPSHOT",
+    "26_4" to "26.4.1-R0.1-SNAPSHOT",
 )
 
 project(":nms").subprojects.filter { it.name != "abstraction" }.forEach { module ->
