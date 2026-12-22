@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.npc.ClientSideMerchant;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -21,6 +20,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.craftbukkit.inventory.CraftInventory;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
+import org.bukkit.craftbukkit.inventory.CraftMerchant;
 import org.bukkit.craftbukkit.inventory.view.CraftMerchantView;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.event.inventory.InventoryType;
@@ -43,7 +43,8 @@ public class MerchantInventoryImpl extends MerchantInventory {
 
     @NotNull
     public Inventory createInventory(@NotNull TextHolder title) {
-        Merchant merchant = new ClientSideMerchant(null);
+        // ClientSideMerchant.getCraftMerchant() throws when the inventory or view exposes its merchant.
+        Merchant merchant = ((CraftMerchant) title.asMerchantTitle()).getMerchant();
 
         SimpleContainer container = new InventoryViewProvider() {
             @NotNull
