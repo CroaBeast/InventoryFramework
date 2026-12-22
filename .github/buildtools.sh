@@ -32,3 +32,4 @@ for version in 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10; do
 done
 build "$JAVA_HOME_21_X64" 1.21.11 1.21.11-R0.2-SNAPSHOT --remapped
 build "$JAVA_HOME_25_X64" 26.1.2 26.1.2-R0.1-SNAPSHOT
+build "$JAVA_HOME_25_X64" 26.4.1 26.4.1-R0.1-SNAPSHOT
