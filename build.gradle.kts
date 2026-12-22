@@ -5,7 +5,7 @@ plugins {
 
 allprojects {
     group = "me.croabeast.inventory"
-    version = "0.1.0"
+    version = "0.1.1"
 }
 
 configure(subprojects.filter { it.childProjects.isEmpty() }) {

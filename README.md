@@ -46,7 +46,7 @@ repositories {
 }
 
 dependencies {
-    implementation("me.croabeast.inventory:framework:0.1.0")
+    implementation("me.croabeast.inventory:framework:0.1.1")
 }
 ```
 In order to include the project in your own project, you will need to use the `shadowJar` plugin and relocate the
@@ -77,7 +77,7 @@ tasks.shadowJar {
 <dependency>
     <groupId>me.croabeast.inventory</groupId>
     <artifactId>framework</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 Shade it with the `maven-shade-plugin` and relocate `me.croabeast.inventory` to `[YOUR PACKAGE].inventory`.
@@ -131,7 +131,7 @@ Your environment is now set up correctly. To create a build, run the following i
 ```
 ./gradlew build
 ```
-Your build is now available as `core/build/libs/InventoryFramework-0.1.0.jar`.
+Your build is now available as `core/build/libs/InventoryFramework-0.1.1.jar`.
 
 ## Adventure support
 
