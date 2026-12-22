@@ -4,7 +4,7 @@
 > developed independently: it uses its own coordinates and packages, and it is not API-compatible with the original.
 > All credit for the original framework goes to Stef van Schie and the IF contributors.
 
-*This framework works for Minecraft versions 1.14-1.16, 1.17.1, 1.18.2, 1.19.4, 1.20-1.21, and 26.1-26.3*
+*This framework works for Minecraft versions 1.14-1.16, 1.17.1, 1.18.2, 1.19.4, 1.20-1.21, and 26.1-26.4*
 
 An inventory framework for managing GUIs
 
@@ -125,6 +125,7 @@ java -jar BuildTools.jar --rev 1.21.11 --remapped
 
 # Java 25
 java -jar BuildTools.jar --rev 26.1.2
+java -jar BuildTools.jar --rev 26.4.1
 ```
 
 Your environment is now set up correctly. To create a build, run the following inside the root folder of the project.
