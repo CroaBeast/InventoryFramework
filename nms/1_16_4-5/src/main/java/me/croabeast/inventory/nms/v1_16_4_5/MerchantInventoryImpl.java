@@ -13,7 +13,6 @@ import net.minecraft.server.v1_16_R3.IMerchant;
 import net.minecraft.server.v1_16_R3.ITileInventory;
 import net.minecraft.server.v1_16_R3.InventoryMerchant;
 import net.minecraft.server.v1_16_R3.MerchantRecipeList;
-import net.minecraft.server.v1_16_R3.MerchantWrapper;
 import net.minecraft.server.v1_16_R3.PlayerInventory;
 import net.minecraft.server.v1_16_R3.Slot;
 import net.minecraft.server.v1_16_R3.World;
@@ -21,6 +20,7 @@ import org.bukkit.craftbukkit.v1_16_R3.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftInventoryMerchant;
 import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftInventoryView;
 import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftItemStack;
+import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftMerchant;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
@@ -42,7 +42,8 @@ public class MerchantInventoryImpl extends MerchantInventory {
 
     @NotNull
     public Inventory createInventory(@NotNull TextHolder title) {
-        IMerchant merchant = new MerchantWrapper(null);
+        // MerchantWrapper.getCraftMerchant() throws when the inventory or view exposes its merchant.
+        IMerchant merchant = ((CraftMerchant) title.asMerchantTitle()).getMerchant();
 
         InventoryMerchant container = new InventoryViewProvider(merchant) {
             @NotNull
