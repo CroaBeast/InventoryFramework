@@ -269,6 +269,11 @@ public class MerchantInventoryImpl extends MerchantInventory {
         }
 
         @Override
+        public boolean stillValid(@Nullable net.minecraft.world.entity.player.Player player) {
+            return true;
+        }
+
+        @Override
         public void slotsChanged(@Nullable Container container) {}
 
         @Override

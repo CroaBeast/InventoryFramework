@@ -250,6 +250,11 @@ public class MerchantInventoryImpl extends MerchantInventory {
         }
 
         @Override
+        public boolean canUse(@Nullable EntityHuman player) {
+            return true;
+        }
+
+        @Override
         public void a(@Nullable IInventory container) {}
 
         @Override
